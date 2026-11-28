@@ -18,6 +18,8 @@ services:
 
   # spatial-database:
 
+  # prometheus:
+
   dashboard:
     labels:
       - "traefik.http.routers.dashboard.tls=true"
