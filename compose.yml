@@ -39,18 +39,6 @@ services:
       - "traefik.http.routers.prom.rule=Host(`prom.${SERVER_HOSTNAME}`)"
     restart: unless-stopped
 
-  dashboard:
-    image: grafana/grafana:13.0
-    volumes:
-      - grafana-storage:/var/lib/grafana 
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.dashboard.rule=Host(`grafana.${SERVER_HOSTNAME}`)"
-    restart: always
-    depends_on:
-      spatial-database:
-        condition: service_healthy
-
   tile-server:
     image: ghcr.io/maplibre/martin:2.0.0-beta.8
     volumes:
