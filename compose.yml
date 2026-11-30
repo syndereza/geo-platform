@@ -1,10 +1,21 @@
 services:
+  router:
+    image: traefik:v3.8
+    command:
+      - "--accesslog=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: always
+
   spatial-database:
     image: postgis/postgis:18-3.7
     env_file:
-      - .env.example
-    ports:
-      - "5432:5432"
+      - .env
     volumes:
       - postgis-data:/var/lib/postgresql
     healthcheck:
@@ -12,25 +23,33 @@ services:
       interval: 2s
       timeout: 5s
       retries: 5
-
-  dashboard:
-    image: grafana/grafana:13.0
-    ports:
-      - "3000:3000"
+    restart: always
+  
+  prometheus:
+    image: prom/prometheus:v3.16.0
     volumes:
-      - grafana-storage:/var/lib/grafana 
-    depends_on:
-      spatial-database:
-        condition: service_healthy
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=15d"
+    labels:
+      - "traefik.enable=true"  # TODO: disable at production
+      - "traefik.http.routers.prom.rule=Host(`prom.${SERVER_HOSTNAME}`)"
+    restart: unless-stopped
 
   tile-server:
     image: ghcr.io/maplibre/martin:2.0.0-beta.8
-    ports:
-      - "3001:3000"
     volumes:
       - ./martin/config:/config 
     command:
       - postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-spatial-database}:${POSTGRES_PORT:-5432}/${POSTGRES_DB}
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.tiles.loadbalancer.server.port=3000"
+      - "traefik.http.routers.tiles.rule=Host(`tiles.${SERVER_HOSTNAME}`) && !PathPrefix(`/_/metrics`)"
+    restart: always
     depends_on:
       spatial-database:
         condition: service_healthy
@@ -40,18 +59,17 @@ services:
   ingest:
     build: ./ingest
     env_file:
-      - .env.example
-    environment:
-      - POSTGRES_HOST=spatial-database
-      - POSTGRES_PORT=5432
+      - .env
     volumes:
       - ingest-cache:/ingest/data
     restart: on-failure
     depends_on:
       spatial-database:
         condition: service_healthy
+    
 
 volumes:
   postgis-data:
+  prometheus-data:
   grafana-storage:
   ingest-cache:
