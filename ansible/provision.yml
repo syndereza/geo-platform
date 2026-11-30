@@ -1,0 +1,6 @@
+---
+- name: Provision server
+  hosts: geo_platform
+  tasks:
+    - name: Send ping
+      ping: {}
