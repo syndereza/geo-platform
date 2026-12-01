@@ -1,2 +1,2 @@
 [geo_platform]
-your-remote-host ansible_user=x
+your-remote-host ansible_user=xyz deploy_user=xyz
