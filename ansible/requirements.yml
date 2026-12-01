@@ -1,0 +1,7 @@
+---
+roles:
+  - src: geerlingguy.docker
+
+collections:
+  - community.general
+  - devsec.hardening
