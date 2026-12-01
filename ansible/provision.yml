@@ -1,4 +1,5 @@
 ---
+# TODO: won't work if a deploy user exists
 - name: Bootstrap
   hosts: geo_platform
   vars:
@@ -31,6 +32,45 @@
       changed_when: false
       become: false
 
-# - name: Provision server
-#   hosts: geo_platform
-#   remote_user: "{{ user }}"
+- name: Provision server
+  hosts: geo_platform
+  become: true
+  roles:
+    - role: devsec.hardening.os_hardening
+      tags: [hardening]
+    - role: devsec.hardening.ssh_hardening
+      tags: [hardening]
+    - role: geerlingguy.docker
+      vars:
+        docker_edition: ce
+        docker_packages_state: present
+        docker_users:
+          - "{{ ansible_user }}"
+
+  tasks:
+    - name: Firewall - ports
+      community.general.ufw:
+        rule: allow
+        port: "{{ item.port }}"
+        proto: tcp
+        comment: "{{ item.comment }}"
+      loop:
+        - { port: "22", comment: "SSH" }
+        - { port: "80", comment: "HTTP" }
+        - { port: "443", comment: "HTTPS" }
+
+    - name: Firewall - incoming/outgoing traffic
+      community.general.ufw:
+        direction: "{{ item.direction }}"
+        default: "{{ item.policy }}"
+        state: enabled
+      loop:
+        - { direction: "incoming", policy: "deny" }
+        - { direction: "outgoing", policy: "allow" }
+
+    - name: Unattended security upgrades
+      ansible.builtin.apt:
+        name: unattended-upgrades
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
