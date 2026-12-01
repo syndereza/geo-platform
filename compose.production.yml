@@ -20,11 +20,6 @@ services:
 
   # prometheus:
 
-  dashboard:
-    labels:
-      - "traefik.http.routers.dashboard.tls=true"
-      - "traefik.http.routers.dashboard.tls.certresolver=le"
-
   tile-server:
     labels:
       - "traefik.http.routers.tiles.tls=true"
