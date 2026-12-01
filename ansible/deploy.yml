@@ -1,0 +1,41 @@
+---
+- name: Deploy application
+  hosts: geo_platform
+  become: true
+  vars:
+    app_repo: https://github.com/syndereza/geo-platform.git
+    app_dir: /opt/geo-platform
+    app_branch: main
+  tasks:
+    - name: Ensure that git is present
+      ansible.builtin.package:
+        name:
+          - git
+        state: present
+
+    - name: Ensure that Docker is running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Clone application repository
+      ansible.builtin.git:
+        repo: "{{ app_repo }}"
+        dest: "{{ app_dir }}"
+        version: "{{ app_branch }}"
+        force: true
+      register: repo_result
+
+    - name: Create .env file
+      ansible.builtin.template:
+        src: templates/.env.j2
+        dest: "{{ app_dir }}/.env"
+        mode: "0600"
+      no_log: true
+
+    - name: Start Docker stack
+      community.docker.docker_compose_v2:
+        project_src: "{{ app_dir }}"
+        state: present
+        pull: always

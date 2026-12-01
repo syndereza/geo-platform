@@ -35,7 +35,7 @@ services:
       - "--storage.tsdb.path=/prometheus"
       - "--storage.tsdb.retention.time=15d"
     labels:
-      - "traefik.enable=true"  # TODO: disable at production
+      - "traefik.enable=false"
       - "traefik.http.routers.prom.rule=Host(`prom.${SERVER_HOSTNAME}`)"
     restart: unless-stopped
 
