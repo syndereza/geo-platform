@@ -32,7 +32,7 @@
         default: "{{ item.policy }}"
         state: enabled
       loop:
-        - { direction: "incoming", policy: "deny" }
+        - { direction: "incoming", policy: "allow" }
         - { direction: "outgoing", policy: "allow" }
 
     - name: Unattended security upgrades

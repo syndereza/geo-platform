@@ -5,7 +5,7 @@
   vars:
     app_repo: https://github.com/syndereza/geo-platform.git
     app_dir: /opt/geo-platform
-    app_branch: main
+    app_branch: dev
   tasks:
     - name: Ensure that git is present
       ansible.builtin.package:
@@ -38,4 +38,9 @@
       community.docker.docker_compose_v2:
         project_src: "{{ app_dir }}"
         state: present
-        pull: always
+        pull: missing
+        build: always
+        remove_orphans: true
+        files:
+          - compose.yml
+          - compose.production.yml
