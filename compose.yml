@@ -24,7 +24,7 @@ services:
       timeout: 5s
       retries: 5
     restart: always
-  
+
   prometheus:
     image: prom/prometheus:v3.16.0
     volumes:
@@ -42,7 +42,7 @@ services:
   tile-server:
     image: ghcr.io/maplibre/martin:2.0.0-beta.8
     volumes:
-      - ./martin/config:/config 
+      - ./martin/config:/config
     command:
       - postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-spatial-database}:${POSTGRES_PORT:-5432}/${POSTGRES_DB}
     labels:
@@ -66,10 +66,21 @@ services:
     depends_on:
       spatial-database:
         condition: service_healthy
-    
+
+  web:
+    build: ./web
+    restart: always
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.web.rule=Host(`${SERVER_HOSTNAME}`)"
+    volumes:
+      - ./web/public:/usr/share/nginx/html:ro
+    depends_on:
+      tile-server:
+        condition: service_healthy
 
 volumes:
   postgis-data:
   prometheus-data:
-  grafana-storage:
+  grafana-storage: # TODO delete this
   ingest-cache:
