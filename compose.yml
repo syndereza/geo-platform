@@ -54,6 +54,12 @@ services:
       - "traefik.http.routers.tiles.rule=Host(`tiles.${SERVER_HOSTNAME}`) && !PathPrefix(`/_/metrics`)"
       - "traefik.http.routers.tiles.observability.accesslogs=false"
     restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
     depends_on:
       spatial-database:
         condition: service_healthy
