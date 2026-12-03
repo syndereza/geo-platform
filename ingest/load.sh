@@ -11,8 +11,6 @@ for LAYER in $LAYERS; do
         "$DIR/$LAYER" \
         -nln $(echo "$LAYER" | sed -E 's/^.+(\w{4}_\w).xml$/\1/') \
         -lco GEOMETRY_NAME=geom \
-        -s_srs EPSG:2180 \
-        -t_srs EPSG:4326 \
         -overwrite \
         --quiet
 done

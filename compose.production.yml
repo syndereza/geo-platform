@@ -18,7 +18,9 @@ services:
 
   # spatial-database:
 
-  # prometheus:
+  prometheus:
+    labels:
+      - "traefik.enable=false"
 
   tile-server:
     labels:

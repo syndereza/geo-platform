@@ -11,6 +11,9 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     restart: always
+    depends_on:
+      web:
+        condition: service_started
 
   spatial-database:
     image: postgis/postgis:18-3.7
@@ -35,7 +38,7 @@ services:
       - "--storage.tsdb.path=/prometheus"
       - "--storage.tsdb.retention.time=15d"
     labels:
-      - "traefik.enable=false"
+      - "traefik.enable=true"
       - "traefik.http.routers.prom.rule=Host(`prom.${SERVER_HOSTNAME}`)"
     restart: unless-stopped
 
@@ -49,6 +52,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.services.tiles.loadbalancer.server.port=3000"
       - "traefik.http.routers.tiles.rule=Host(`tiles.${SERVER_HOSTNAME}`) && !PathPrefix(`/_/metrics`)"
+      - "traefik.http.routers.tiles.observability.accesslogs=false"
     restart: always
     depends_on:
       spatial-database:
@@ -82,5 +86,4 @@ services:
 volumes:
   postgis-data:
   prometheus-data:
-  grafana-storage: # TODO delete this
   ingest-cache:
