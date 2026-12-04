@@ -9,10 +9,8 @@ for LAYER in $LAYERS; do
     ogr2ogr -f PostgreSQL \
         PG:"host=$POSTGRES_HOST port=$POSTGRES_PORT dbname=$POSTGRES_DB user=$POSTGRES_USER password=$POSTGRES_PASSWORD" \
         "$DIR/$LAYER" \
-        -nln $(echo "$LAYER" | tr ' .' __) \
+        -nln $(echo "$LAYER" | sed -E 's/^.+(\w{4}_\w).xml$/\1/') \
         -lco GEOMETRY_NAME=geom \
-        -s_srs EPSG:2180 \
-        -t_srs EPSG:4326 \
         -overwrite \
         --quiet
 done
