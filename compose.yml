@@ -11,6 +11,9 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     restart: always
+    depends_on:
+      web:
+        condition: service_started
 
   spatial-database:
     image: postgis/postgis:18-3.7
@@ -24,7 +27,7 @@ services:
       timeout: 5s
       retries: 5
     restart: always
-  
+
   prometheus:
     image: prom/prometheus:v3.16.0
     volumes:
@@ -35,21 +38,28 @@ services:
       - "--storage.tsdb.path=/prometheus"
       - "--storage.tsdb.retention.time=15d"
     labels:
-      - "traefik.enable=false"
+      - "traefik.enable=true"
       - "traefik.http.routers.prom.rule=Host(`prom.${SERVER_HOSTNAME}`)"
     restart: unless-stopped
 
   tile-server:
     image: ghcr.io/maplibre/martin:2.0.0-beta.8
     volumes:
-      - ./martin/config:/config 
+      - ./martin/config:/config
     command:
       - postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-spatial-database}:${POSTGRES_PORT:-5432}/${POSTGRES_DB}
     labels:
       - "traefik.enable=true"
       - "traefik.http.services.tiles.loadbalancer.server.port=3000"
       - "traefik.http.routers.tiles.rule=Host(`tiles.${SERVER_HOSTNAME}`) && !PathPrefix(`/_/metrics`)"
+      - "traefik.http.routers.tiles.observability.accesslogs=false"
     restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
     depends_on:
       spatial-database:
         condition: service_healthy
@@ -66,10 +76,20 @@ services:
     depends_on:
       spatial-database:
         condition: service_healthy
-    
+
+  web:
+    build: ./web
+    restart: always
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.web.rule=Host(`${SERVER_HOSTNAME}`)"
+    volumes:
+      - ./web/public:/usr/share/nginx/html:ro
+    depends_on:
+      tile-server:
+        condition: service_healthy
 
 volumes:
   postgis-data:
   prometheus-data:
-  grafana-storage:
   ingest-cache:
