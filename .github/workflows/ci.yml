@@ -45,8 +45,8 @@ jobs:
 
       - name: Instal Ansible collections
         if: steps.cache-ansible.outputs.cache-hit != 'true'
-        run: |
-          "$(pipx environment --value PIPX_BIN_DIR)/ansible-galaxy" install -r ansible/requirements.yml \
+        run: >
+          "$(pipx environment --value PIPX_BIN_DIR)/ansible-galaxy" install -r ansible/requirements.yml
           --timeout 60 --no-deps
 
       - name: Validate Ansible playbooks
