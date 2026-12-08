@@ -33,31 +33,25 @@ jobs:
       - name: Install Ansible and ansible-lint
         run: |
           pipx install --include-deps ansible-core ansible-lint
-          echo "/root/.local/bin" >> "$GITHUB_PATH"
           pipx inject ansible-core ansible-lint
-
-      - name: Install zstd for cache
-        run: |
-          sudo apt update && sudo apt install -y zstd
 
       - name: Cache Ansible collections and roles
         uses: actions/cache@v6
         id: cache-ansible
         with:
           path: |
-            ~/.ansible/collections
-            ~/.ansible/roles
+            ~/.ansible
           key: ${{ runner.os }}-ansible-download-${{ hashFiles('ansible/requirements.yml') }}
 
       - name: Instal Ansible collections
         if: steps.cache-ansible.outputs.cache-hit != 'true'
         run: |
-          ansible-galaxy install -r ansible/requirements.yml \
+          "$(pipx environment --value PIPX_BIN_DIR)/ansible-galaxy" install -r ansible/requirements.yml \
           --timeout 60 --no-deps
 
       - name: Validate Ansible playbooks
         run: |
-          ansible-lint ansible
+          "$(pipx environment --value PIPX_BIN_DIR)/ansible-lint" ansible
 
   # sql-lint:
   #   runs-on: ubuntu-latest
