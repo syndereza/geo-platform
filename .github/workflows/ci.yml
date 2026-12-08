@@ -30,14 +30,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install Ansible
+      - name: Install Ansible and ansible-lint
         run: |
-          pipx ensurepath
-          pipx install --include-deps ansible-core ansible-lint
+          sudo apt update
+          sudo apt install -y ansible ansible-lint
 
       - name: Validate Ansible playbooks
         run: |
-          ansible-galaxy install -r ansible/requirements.yml
+          ansible-galaxy collection install -r ansible/requirements.yml
           ansible-lint ansible
 
   # sql-lint:
