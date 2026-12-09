@@ -3,6 +3,7 @@ roles:
   - src: geerlingguy.docker
 
 collections:
+  - ansible.posix
   - community.general
   - community.docker
   - devsec.hardening
