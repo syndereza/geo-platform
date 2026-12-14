@@ -2,6 +2,11 @@
   "version": 8,
   "name": "Basemap",
   "sources": {
+    "borders": {
+      "type": "vector",
+      "url": "http://tiles.localhost/borders",
+      "attribution": "Główny Urząd Geodezji i Kartografii"
+    },
     "buildings": {
       "type": "vector",
       "url": "http://tiles.localhost/buildings",
@@ -69,6 +74,20 @@
       },
       "paint": {
         "line-color": "#0000ff",
+        "line-width": 3
+      }
+    },
+    {
+      "id": "borders",
+      "type": "line",
+      "source": "borders",
+      "source-layer": "borders",
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#000000",
         "line-width": 3
       }
     }

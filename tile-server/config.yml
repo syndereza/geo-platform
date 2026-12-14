@@ -1,6 +1,12 @@
 postgres:
   connection_string: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-spatial-database}:${POSTGRES_PORT:-5432}/${POSTGRES_DB}
   tables:
+    borders:
+      schema: public
+      table: adja_a
+      srid: 2180
+      geometry_column: geom
+      geometry_type: POLYGON
     buildings:
       schema: public
       table: bubd_a
