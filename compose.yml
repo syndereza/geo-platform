@@ -63,11 +63,10 @@ services:
     depends_on:
       spatial-database:
         condition: service_healthy
-      ingest:
-        condition: service_completed_successfully
 
   ingest:
     build: ./ingest
+    profiles: ["ingest"]
     env_file:
       - .env
     volumes:

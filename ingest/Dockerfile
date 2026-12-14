@@ -4,10 +4,11 @@ WORKDIR /ingest
 
 # Miasto Zamość
 ADD https://opendata.geoportal.gov.pl/bdot10k/schemat2021/06/0664_GML.zip .
-COPY load.sh .
 
-RUN apk add unzip && mkdir data \
- && unzip -jd data *.zip '*.xml' && rm *.zip 
+# powiat zamojski
+ADD https://opendata.geoportal.gov.pl/bdot10k/schemat2021/06/0620_GML.zip .
+
+COPY load.sh .
 
 ENTRYPOINT ["/ingest/load.sh"]
 CMD ["data"]
