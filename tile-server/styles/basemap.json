@@ -2,9 +2,21 @@
   "version": 8,
   "name": "Basemap",
   "sources": {
-    "bdot10k": {
+    "buildings": {
       "type": "vector",
-      "url": "http://tiles.localhost/bubd_a",
+      "url": "http://tiles.localhost/buildings",
+      "attribution": "Główny Urząd Geodezji i Kartografii",
+      "minzoom": 10
+    },
+    "roads": {
+      "type": "vector",
+      "url": "http://tiles.localhost/roads",
+      "attribution": "Główny Urząd Geodezji i Kartografii",
+      "minzoom": 10
+    },
+    "rivers": {
+      "type": "vector",
+      "url": "http://tiles.localhost/rivers",
       "attribution": "Główny Urząd Geodezji i Kartografii",
       "minzoom": 10
     },
@@ -18,22 +30,41 @@
   },
   "layers": [
     {
-      "id": "ortho",
-      "type": "raster",
-      "source": "orthophoto"
+      "id": "buildings",
+      "type": "fill",
+      "source": "buildings",
+      "source-layer": "buildings",
+      "paint": {
+        "fill-color": "#96cc69",
+        "fill-outline-color": "#6f994e"
+      }
     },
     {
-      "id": "buildings",
+      "id": "roads",
       "type": "line",
-      "source": "bdot10k",
-      "source-layer": "bubd_a",
+      "source": "roads",
+      "source-layer": "roads",
       "layout": {
         "line-join": "round",
         "line-cap": "round"
       },
       "paint": {
-        "line-color": "#96ff69",
+        "line-color": "#000000",
         "line-width": 1
+      }
+    },
+    {
+      "id": "rivers",
+      "type": "line",
+      "source": "rivers",
+      "source-layer": "rivers",
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#0000ff",
+        "line-width": 3
       }
     }
   ]
