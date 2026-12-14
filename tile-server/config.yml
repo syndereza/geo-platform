@@ -1,0 +1,7 @@
+postgres:
+  connection_string: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-spatial-database}:${POSTGRES_PORT:-5432}/${POSTGRES_DB}
+
+# Publish MapLibre style files
+styles:
+  paths:
+    - /config/styles/basemap.json

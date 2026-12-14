@@ -1,0 +1,40 @@
+{
+  "version": 8,
+  "name": "Basemap",
+  "sources": {
+    "bdot10k": {
+      "type": "vector",
+      "url": "http://tiles.localhost/bubd_a",
+      "attribution": "Główny Urząd Geodezji i Kartografii",
+      "minzoom": 10
+    },
+    "orthophoto": {
+      "type": "raster",
+      "tiles": [
+        "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/png&TileMatrixSet=EPSG:3857&TileMatrix={z}&TileRow={y}&TileCol={x}"
+      ],
+      "attribution": "Główny Urząd Geodezji i Kartografii"
+    }
+  },
+  "layers": [
+    {
+      "id": "ortho",
+      "type": "raster",
+      "source": "orthophoto"
+    },
+    {
+      "id": "buildings",
+      "type": "line",
+      "source": "bdot10k",
+      "source-layer": "bubd_a",
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#96ff69",
+        "line-width": 1
+      }
+    }
+  ]
+}
