@@ -4,24 +4,24 @@
   "sources": {
     "borders": {
       "type": "vector",
-      "url": "http://tiles.localhost/borders",
+      "url": "/borders",
       "attribution": "Główny Urząd Geodezji i Kartografii"
     },
     "buildings": {
       "type": "vector",
-      "url": "http://tiles.localhost/buildings",
+      "url": "/buildings",
       "attribution": "Główny Urząd Geodezji i Kartografii",
       "minzoom": 11
     },
     "roads": {
       "type": "vector",
-      "url": "http://tiles.localhost/roads",
+      "url": "/roads",
       "attribution": "Główny Urząd Geodezji i Kartografii",
       "minzoom": 11
     },
     "rivers": {
       "type": "vector",
-      "url": "http://tiles.localhost/rivers",
+      "url": "/rivers",
       "attribution": "Główny Urząd Geodezji i Kartografii",
       "minzoom": 8
     },
