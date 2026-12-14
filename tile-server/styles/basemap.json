@@ -11,19 +11,19 @@
       "type": "vector",
       "url": "http://tiles.localhost/buildings",
       "attribution": "Główny Urząd Geodezji i Kartografii",
-      "minzoom": 10
+      "minzoom": 11
     },
     "roads": {
       "type": "vector",
       "url": "http://tiles.localhost/roads",
       "attribution": "Główny Urząd Geodezji i Kartografii",
-      "minzoom": 10
+      "minzoom": 11
     },
     "rivers": {
       "type": "vector",
       "url": "http://tiles.localhost/rivers",
       "attribution": "Główny Urząd Geodezji i Kartografii",
-      "minzoom": 10
+      "minzoom": 8
     },
     "orthophoto": {
       "type": "raster",
