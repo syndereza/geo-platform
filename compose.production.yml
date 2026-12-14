@@ -29,7 +29,8 @@ services:
 
   # ingest:
 
-  # web:
+  web:
+    volumes: []
 
 volumes:
   lets-encrypt:
