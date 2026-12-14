@@ -45,9 +45,12 @@ services:
   tile-server:
     image: ghcr.io/maplibre/martin:2.0.0-beta.8
     volumes:
-      - ./martin/config:/config
+      - ./tile-server:/config
     command:
-      - postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-spatial-database}:${POSTGRES_PORT:-5432}/${POSTGRES_DB}
+      - "--config"
+      - "/config/config.yml"
+    env_file:
+      - .env
     labels:
       - "traefik.enable=true"
       - "traefik.http.services.tiles.loadbalancer.server.port=3000"

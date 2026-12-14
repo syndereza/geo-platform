@@ -1,0 +1,114 @@
+postgres:
+  connection_string: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-spatial-database}:${POSTGRES_PORT:-5432}/${POSTGRES_DB}
+  tables:
+    borders:
+      schema: public
+      table: adja_a
+      srid: 2180
+      geometry_column: geom
+      geometry_type: POLYGON
+    buildings:
+      schema: public
+      table: bubd_a
+      srid: 2180
+      geometry_column: geom
+      bounds:
+        - 23.19269185234807
+        - 50.698053866280226
+        - 23.305696089464618
+        - 50.74780295230487
+      geometry_type: POLYGON
+      # properties:
+      #   funkcjaogolnabudynku: varchar
+      #   funkcjaszczegolowabudynku: varchar
+      #   gml_id: varchar
+      #   identyfikatoregib: varchar
+      #   informacjadodatkowa: varchar
+      #   kategoriaistnienia: varchar
+      #   kodkarto10k: varchar
+      #   kodkst: int4
+      #   liczbakondygnacji: int4
+      #   lokalnyid: varchar
+      #   nazwa: varchar
+      #   ogc_fid: int4
+      #   oznaczeniezmiany: varchar
+      #   poczatekwersjiobiektu: timestamptz
+      #   przestrzennazw: varchar
+      #   przewazajacafunkcjabudynku: varchar
+      #   skrotkartograficzny: varchar
+      #   uwagi: varchar
+      #   wersja: timestamptz
+      #   zrodlodanychgeometrycznych: varchar
+    roads:
+      schema: public
+      table: skjz_l
+      srid: 2180
+      geometry_column: geom
+      bounds:
+        - 23.187411441885178
+        - 50.69579165528971
+        - 23.306412427409803
+        - 50.74632593889341
+      geometry_type: LINESTRING
+      # properties:
+      #   cechageometrii: varchar
+      #   gml_id: varchar
+      #   identyfikatorsimc: varchar
+      #   identyfikatorulic: varchar
+      #   kategoriaistnienia: varchar
+      #   kategoriazarzadzania: varchar
+      #   klasadrogi: varchar
+      #   kodkarto10k: varchar
+      #   lokalnyid: varchar
+      #   materialnawierzchni: varchar
+      #   nazwadrogi: varchar
+      #   numerdrogi: varchar
+      #   ogc_fid: int4
+      #   oznaczeniezmiany: varchar
+      #   poczatekwersjiobiektu: timestamptz
+      #   polozenie: varchar
+      #   przestrzennazw: varchar
+      #   szerokoscnawierzchni: float8
+      #   szerokoscnawierzchni_uom: varchar
+      #   ulicacecha: varchar
+      #   ulicanazwa1: varchar
+      #   ulicanazwa2: varchar
+      #   uwagi: varchar
+      #   wersja: timestamptz
+      #   zrodlodanychgeometrycznych: varchar
+    rivers:
+      schema: public
+      table: swrs_l
+      srid: 2180
+      geometry_column: geom
+      bounds:
+        - 23.21110397144782
+        - 50.69582352419757
+        - 23.30672814583901
+        - 50.7471949173052
+      geometry_type: LINESTRING
+      # properties:
+      #   cechageometrii: varchar
+      #   gml_id: varchar
+      #   identyfikatormphp: int4
+      #   identyfikatorprng: int4
+      #   kodkarto10k: varchar
+      #   lokalnyid: varchar
+      #   nazwa: varchar
+      #   ogc_fid: int4
+      #   oznaczeniezmiany: varchar
+      #   poczatekwersjiobiektu: timestamptz
+      #   polozenie: varchar
+      #   przebieg: varchar
+      #   przestrzennazw: varchar
+      #   rodzaj: varchar
+      #   statuseksploatacji: varchar
+      #   szerokosc: float8
+      #   szerokosc_uom: varchar
+      #   wersja: timestamptz
+      #   zrodlodanychgeometrycznych: varchar
+
+# Publish MapLibre style files
+styles:
+  paths:
+    - /config/styles
