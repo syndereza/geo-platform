@@ -1,7 +1,12 @@
 #!/bin/sh
 
 DIR="$1"
+
+for z in *.zip; do 
+    unzip -njd data "$z" '*.xml';
+done
 LAYERS="$(ls -1 $DIR | grep '\.xml$')"
+
 
 for LAYER in $LAYERS; do
     echo "processing $LAYER ..."
@@ -11,7 +16,6 @@ for LAYER in $LAYERS; do
         "$DIR/$LAYER" \
         -nln $(echo "$LAYER" | sed -E 's/^.+(\w{4}_\w).xml$/\1/') \
         -lco GEOMETRY_NAME=geom \
-        -overwrite \
         --quiet
 done
 
