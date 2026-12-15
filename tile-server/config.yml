@@ -12,11 +12,6 @@ postgres:
       table: bubd_a
       srid: 2180
       geometry_column: geom
-      bounds:
-        - 23.19269185234807
-        - 50.698053866280226
-        - 23.305696089464618
-        - 50.74780295230487
       geometry_type: POLYGON
       # properties:
       #   funkcjaogolnabudynku: varchar
@@ -44,11 +39,6 @@ postgres:
       table: skjz_l
       srid: 2180
       geometry_column: geom
-      bounds:
-        - 23.187411441885178
-        - 50.69579165528971
-        - 23.306412427409803
-        - 50.74632593889341
       geometry_type: LINESTRING
       # properties:
       #   cechageometrii: varchar
@@ -81,11 +71,6 @@ postgres:
       table: swrs_l
       srid: 2180
       geometry_column: geom
-      bounds:
-        - 23.21110397144782
-        - 50.69582352419757
-        - 23.30672814583901
-        - 50.7471949173052
       geometry_type: LINESTRING
       # properties:
       #   cechageometrii: varchar
