@@ -11,7 +11,7 @@
       "type": "vector",
       "url": "/buildings",
       "attribution": "Główny Urząd Geodezji i Kartografii",
-      "minzoom": 11
+      "minzoom": 12
     },
     "roads": {
       "type": "vector",
