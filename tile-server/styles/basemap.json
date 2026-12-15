@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "Basemap",
+  "sources": {
+    "borders": {
+      "type": "vector",
+      "url": "/borders",
+      "attribution": "Główny Urząd Geodezji i Kartografii"
+    },
+    "buildings": {
+      "type": "vector",
+      "url": "/buildings",
+      "attribution": "Główny Urząd Geodezji i Kartografii",
+      "minzoom": 12
+    },
+    "roads": {
+      "type": "vector",
+      "url": "/roads",
+      "attribution": "Główny Urząd Geodezji i Kartografii",
+      "minzoom": 11
+    },
+    "rivers": {
+      "type": "vector",
+      "url": "/rivers",
+      "attribution": "Główny Urząd Geodezji i Kartografii",
+      "minzoom": 8
+    },
+    "orthophoto": {
+      "type": "raster",
+      "tiles": [
+        "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/png&TileMatrixSet=EPSG:3857&TileMatrix={z}&TileRow={y}&TileCol={x}"
+      ],
+      "attribution": "Główny Urząd Geodezji i Kartografii"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": { "background-color": "#ffffff" }
+    },
+    {
+      "id": "buildings",
+      "type": "fill",
+      "source": "buildings",
+      "source-layer": "buildings",
+      "paint": {
+        "fill-color": "#96cc69",
+        "fill-outline-color": "#6f994e"
+      }
+    },
+    {
+      "id": "roads",
+      "type": "line",
+      "source": "roads",
+      "source-layer": "roads",
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#000000",
+        "line-width": 1
+      }
+    },
+    {
+      "id": "rivers",
+      "type": "line",
+      "source": "rivers",
+      "source-layer": "rivers",
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#0000ff",
+        "line-width": 3
+      }
+    },
+    {
+      "id": "borders",
+      "type": "line",
+      "source": "borders",
+      "source-layer": "borders",
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#000000",
+        "line-width": 3
+      }
+    }
+  ]
+}

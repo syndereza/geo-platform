@@ -13,17 +13,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # ------------------------- LINT -------------------------
-
-  compose-config:
+  lint-docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+
       - name: Validate compose file
         run: |
           cp ansible/templates/.env.j2 .env
           docker compose config --quiet
 
+  lint-ansible:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run ansible-lint
+        uses: ansible/ansible-lint@v26.11.1
+        with:
+          working_directory: ansible
+          requirements_file: requirements.yml
   # sql-lint:
   #   runs-on: ubuntu-latest
   #   container: ghcr.io/sqlfluff/sqlfluff:3.1.1
@@ -31,11 +42,3 @@ jobs:
   #     - uses: actions/checkout@v4
   #     - run: sqlfluff lint --dialect postgres initdb/
   #       continue-on-error: true   # tighten once the SQL is clean
-
-  yaml-lint:
-    runs-on: ubuntu-latest
-    container: pipelinecomponents/yamllint:0.35.27
-    steps:
-      - uses: actions/checkout@v4
-      - run: yamllint -f parsable compose.yaml .github/workflows/ci.yml
-        continue-on-error: true
