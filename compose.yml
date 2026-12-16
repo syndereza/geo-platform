@@ -54,11 +54,12 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.services.tiles.loadbalancer.server.port=3000"
-      - "traefik.http.routers.tiles.rule=Host(`tiles.${SERVER_HOSTNAME}`) && !PathPrefix(`/_/metrics`)"
+      - "traefik.http.routers.tiles.rule=Host(`${SERVER_HOSTNAME}`) && PathPrefix(`/t`) && !PathPrefix(`/t/_/metrics`)"
+      - "traefik.http.routers.tiles.priority=100"
       - "traefik.http.routers.tiles.observability.accesslogs=false"
     restart: always
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/health || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/t/health || exit 1"]
       interval: 5s
       timeout: 3s
       retries: 3
