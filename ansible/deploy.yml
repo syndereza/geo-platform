@@ -5,7 +5,7 @@
   vars:
     app_repo: https://github.com/syndereza/geo-platform.git
     app_dir: /opt/geo-platform
-    app_branch: dev
+    app_branch: main
     server_hostname: "{{ lookup('ansible.builtin.env', 'SERVER_HOSTNAME') }}"
   vars_prompt:
     - name: run_ingest
