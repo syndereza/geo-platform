@@ -6,6 +6,7 @@
     app_repo: https://github.com/syndereza/geo-platform.git
     app_dir: /opt/geo-platform
     app_branch: dev
+    server_hostname: "{{ lookup('ansible.builtin.env', 'SERVER_HOSTNAME') }}"
   tasks:
     - name: Ensure that git is present
       ansible.builtin.package:
@@ -27,12 +28,43 @@
         force: true
       register: repo_result
 
+    - name: Add certificates
+      ansible.builtin.copy:
+        src: "../certs/{{ item }}"
+        dest: "{{ app_dir }}/certs/"
+        mode: "0600"
+      loop:
+        - cf-cert.pem
+        - cf-key.pem
+
+    - name: Ensure credentials dir exists
+      ansible.builtin.file:
+        path: "{{ playbook_dir }}/credentials/{{ inventory_hostname }}"
+        state: directory
+        mode: "0700"
+
+    - name: Generate postgres credentials
+      ansible.builtin.set_fact:
+        pg_user:
+          "app_{{ lookup('ansible.builtin.password', playbook_dir + '/credentials/' + inventory_hostname + '/pg_user',
+          length=8, chars=['ascii_lowercase', 'digits']) }}"
+        pg_password:
+          "{{ lookup('ansible.builtin.password', playbook_dir + '/credentials/' + inventory_hostname + '/pg_password',
+          length=32, chars=['ascii_letters', 'digits']) }}"
+
     - name: Create .env file
       ansible.builtin.template:
         src: templates/.env.j2
         dest: "{{ app_dir }}/.env"
         mode: "0600"
       no_log: true
+
+    - name: Run ingest
+      ansible.builtin.command:
+        cmd: docker compose run --rm ingest
+        chdir: "{{ app_dir }}"
+      register: ingest_output
+      changed_when: true
 
     - name: Start Docker stack
       community.docker.docker_compose_v2:
