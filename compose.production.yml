@@ -25,5 +25,7 @@ services:
 
   # ingest:
 
-  # web:
-  #   volumes: []
+  web:
+    labels:
+      - "traefik.http.routers.web.tls=true"
+    volumes: !reset []
