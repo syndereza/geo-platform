@@ -1,0 +1,6 @@
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /certs/cf-cert.pem
+        keyFile: /certs/cf-key.pem

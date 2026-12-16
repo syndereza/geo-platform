@@ -3,18 +3,16 @@ services:
     command:
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
+      - "--providers.file.directory=/certs"
       - "--entrypoints.web.address=:80"
       - "--entrypoints.websecure.address=:443"
       - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
       - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
-      - "--certificatesresolvers.le.acme.email=${LETS_ENCRYPT_EMAIL_ADDRESS}"
-      - "--certificatesresolvers.le.acme.httpchallenge=true"
-      - "--certificatesresolvers.le.acme.httpchallenge.entrypoint=web"
-      - "--certificatesresolvers.le.acme.storage=/letsencrypt/acme.json"
     ports:
       - "443:443"
     volumes:
       - lets-encrypt:/letsencrypt
+      - ./certs:/certs:ro
 
   # spatial-database:
 
@@ -25,12 +23,11 @@ services:
   tile-server:
     labels:
       - "traefik.http.routers.tiles.tls=true"
-      - "traefik.http.routers.tiles.tls.certresolver=le"
 
   # ingest:
 
-  web:
-    volumes: []
+  # web:
+  #   volumes: []
 
 volumes:
   lets-encrypt:
