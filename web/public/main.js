@@ -6,11 +6,9 @@ import {
 
 const ZAMOSC_COORDS = [23.248001591297037, 50.7231292975271];
 
-const tilesUrl = `${location.protocol}//tiles.${location.hostname}`;
-
 const map = new Map({
   container: "map",
-  style: `${tilesUrl}/styles/basemap.json`,
+  style: "/t/style/basemap.json",
   center: ZAMOSC_COORDS,
   zoom: 12,
 });
