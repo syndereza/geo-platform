@@ -34,6 +34,13 @@
         mode: "0600"
       no_log: true
 
+    - name: Run ingest
+      ansible.builtin.command:
+        cmd: docker compose run --rm ingest
+        chdir: "{{ app_dir }}"
+      register: ingest_output
+      changed_when: true
+
     - name: Start Docker stack
       community.docker.docker_compose_v2:
         project_src: "{{ app_dir }}"
