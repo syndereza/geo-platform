@@ -7,6 +7,11 @@
     app_dir: /opt/geo-platform
     app_branch: dev
     server_hostname: "{{ lookup('ansible.builtin.env', 'SERVER_HOSTNAME') }}"
+  vars_prompt:
+    - name: run_ingest
+      prompt: "Run ingest job?"
+      default: "True"
+      private: false
   tasks:
     - name: Ensure that git is present
       ansible.builtin.package:
@@ -27,6 +32,13 @@
         version: "{{ app_branch }}"
         force: true
       register: repo_result
+
+    - name: Ensure web files are readable by nginx
+      ansible.builtin.file:
+        path: "{{ app_dir }}/web/public"
+        state: directory
+        recurse: true
+        mode: "u=rwX,go=rX"
 
     - name: Add certificates
       ansible.builtin.copy:
@@ -63,7 +75,7 @@
       ansible.builtin.command:
         cmd: docker compose run --rm ingest
         chdir: "{{ app_dir }}"
-      register: ingest_output
+      when: run_ingest | bool
       changed_when: true
 
     - name: Start Docker stack
@@ -72,6 +84,7 @@
         state: present
         pull: missing
         build: always
+        recreate: always
         remove_orphans: true
         files:
           - compose.yml
