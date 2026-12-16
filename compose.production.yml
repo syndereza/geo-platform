@@ -11,7 +11,6 @@ services:
     ports:
       - "443:443"
     volumes:
-      - lets-encrypt:/letsencrypt
       - ./certs:/certs:ro
 
   # spatial-database:
@@ -28,6 +27,3 @@ services:
 
   # web:
   #   volumes: []
-
-volumes:
-  lets-encrypt:
